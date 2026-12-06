@@ -1,0 +1,43 @@
+schema_version: 1
+
+context:
+  dataset_name: RealSurface
+  version: "2.2.0"
+  # Geant4's own name for this version, used in the tarball and directory names
+  version_canonical_geant4: "2.2"
+  env_var: G4REALSURFACEDATA
+  name: geant4-data-${{ dataset_name | lower }}
+  install_dir: share/Geant4/data/${{ dataset_name }}${{ version_canonical_geant4 }}
+
+package:
+  name: ${{ name }}
+  version: ${{ version }}
+
+source:
+  url: https://geant4-data.web.cern.ch/geant4-data/datasets/G4${{ dataset_name }}.${{ version_canonical_geant4 }}.tar.gz
+  sha256: 9954dee0012f5331267f783690e912e72db5bf52ea9babecd12ea22282176820
+  target_directory: dataset
+
+build:
+  number: 2
+  noarch: generic
+  script:
+    - mkdir -p ${PREFIX}/${{ install_dir }}
+    - cp -r dataset/* ${PREFIX}/${{ install_dir }}
+    - ${RECIPE_DIR}/create_activation_scripts.sh ${{ name }} ${{ env_var }} ${{ install_dir }}
+
+tests:
+  - script:
+      - test "$(printenv ${{ env_var }})" = "${CONDA_PREFIX}/${{ install_dir }}"
+      - test -d "${CONDA_PREFIX}/${{ install_dir }}"
+
+about:
+  homepage: https://geant4.web.cern.ch/
+  summary: "GEANT4 data files for measured optical surface reflectance"
+  license: LicenseRef-Geant4
+  license_file: CREDIT
+
+extra:
+  recipe-maintainers:
+    - chrisburr
+    - tkittel
