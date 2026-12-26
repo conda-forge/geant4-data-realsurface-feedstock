@@ -19,7 +19,7 @@ source:
   target_directory: dataset
 
 build:
-  number: 2
+  number: 3
   noarch: generic
   script:
     - mkdir -p ${PREFIX}/${{ install_dir }}
@@ -35,7 +35,9 @@ about:
   homepage: https://geant4.web.cern.ch/
   summary: "GEANT4 data files for measured optical surface reflectance"
   license: LicenseRef-Geant4
-  license_file: CREDIT
+  license_file:
+    - LICENSE
+    - CREDIT
 
 extra:
   recipe-maintainers:
